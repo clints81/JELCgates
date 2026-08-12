@@ -1,0 +1,298 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Closing the Gap — JELC Lever Tool</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;color:#2b2533;background:#faf8fc;padding:18px 22px 30px}
+.hd{max-width:1500px;margin:0 auto 12px}
+.eyebrow{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:#7a52a3;font-weight:800}
+h1{font-size:27px;color:#592D81;line-height:1.05;margin:2px 0 3px}
+.sub{font-size:14px;color:#6b6475;max-width:1080px;line-height:1.35}
+.main{max-width:1500px;margin:0 auto;display:flex;gap:18px;align-items:flex-start}
+.card{background:#fff;border:1.5px solid #e7e2ee;border-radius:9px;padding:14px 16px}
+.viz{width:430px;flex:none;text-align:center}
+.ctrl{flex:1;min-width:0}
+h2{font-size:13px;color:#592D81;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.h2sub{font-size:11.5px;color:#8d84a0;line-height:1.3;margin-bottom:9px}
+/* project level tabs */
+.tabs{display:flex;gap:7px;margin-bottom:11px}
+.tab{flex:1;border:1.5px solid #e7e2ee;background:#fbfaFD;border-radius:7px;padding:7px 4px;cursor:pointer;text-align:center;transition:.12s}
+.tab:hover{border-color:#c3aedb}
+.tab.on{background:#592D81;border-color:#592D81;color:#fff}
+.tab .t{font-size:13px;font-weight:800}
+.tab .s{font-size:10.5px;opacity:.8;margin-top:1px}
+/* donut */
+.donutwrap{position:relative;width:330px;height:330px;margin:2px auto 0}
+.ctr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ctr .lbl{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8d84a0}
+.ctr .big{font-size:38px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:3px 0}
+.ctr .of{font-size:12px;color:#6b6475;line-height:1.3}
+.ok{color:#2e7d4f}.no{color:#c0392b}
+.legend{margin-top:10px;text-align:left}
+.lg{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:2.5px 0;border-bottom:1px solid #f4f1f8}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.lg .nm{flex:1;line-height:1.2}
+.lg .vl{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.lg .gt{font-size:9px;font-weight:800;letter-spacing:.04em;color:#7a52a3;background:#f2eef7;border-radius:3px;padding:1px 4px;margin-left:4px}
+.lg.tot{border-top:2px solid #592D81;border-bottom:none;margin-top:4px;padding-top:6px;font-weight:800;color:#592D81;font-size:13.5px}
+/* controls */
+.grp{border-top:1px solid #f0edf5;padding-top:9px;margin-top:9px}
+.grp:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.gh{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7a52a3;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.row label{font-size:12.5px;flex:1;line-height:1.25}
+.row .out{font-size:13px;font-weight:800;color:#592D81;font-variant-numeric:tabular-nums;width:96px;text-align:right;white-space:nowrap}
+input[type=range]{width:190px;accent-color:#592D81;flex:none}
+input[type=number]{width:96px;padding:3px 6px;border:1.5px solid #e7e2ee;border-radius:5px;font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;font-family:inherit}
+.seg{display:flex;gap:4px;flex:none}
+.sg{border:1.5px solid #e7e2ee;background:#fbfaFD;border-radius:5px;padding:3px 9px;font-size:11.5px;cursor:pointer;font-weight:700}
+.sg.on{background:#592D81;border-color:#592D81;color:#fff}
+.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+.note{font-size:11px;color:#8d84a0;line-height:1.3;margin-top:3px}
+.flag{color:#a0342a;font-weight:700}
+.two{display:flex;gap:14px}.two>div{flex:1}
+/* grid */
+.gridwrap{max-width:1500px;margin:16px auto 0}
+table.vg{width:100%;border-collapse:collapse;font-size:13px}
+table.vg th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#8d84a0;padding:5px 8px;text-align:center;font-weight:800}
+table.vg th.l{text-align:left}
+table.vg td{padding:7px 8px;text-align:center;border-top:1px solid #f0edf5;font-variant-numeric:tabular-nums}
+table.vg td.l{text-align:left;font-weight:700}
+.cell{border-radius:6px;padding:5px 4px;font-weight:800;font-size:13px}
+.cell.g{background:#e8f5ed;color:#2e7d4f}
+.cell.r{background:#fdf1ef;color:#c0392b}
+.cell .u{display:block;font-size:10.5px;font-weight:700;opacity:.85}
+.foot{max-width:1500px;margin:12px auto 0;font-size:10.5px;color:#6b6475;font-style:italic;line-height:1.35}
+.warn{background:#fff7e8;border:1.5px solid #f0dcae;border-radius:7px;padding:8px 11px;margin-top:9px;font-size:11.5px;color:#8a6312;line-height:1.32}
+.banner{max-width:1500px;margin:0 auto 14px;background:#fdf1ef;border:2px solid #d98b7f;border-left:8px solid #c0392b;border-radius:9px;padding:11px 16px}
+.banner .bt{font-size:13.5px;font-weight:800;color:#c0392b;letter-spacing:.02em;text-transform:uppercase;margin-bottom:4px}
+.banner .bb{font-size:12.5px;color:#8c2f24;line-height:1.42}
+.banner .bb b{color:#a0342a}
+.banner ul{margin:5px 0 0 17px}
+.banner li{font-size:12.3px;color:#8c2f24;line-height:1.4;margin-bottom:2px}
+.tagline{font-size:11.5px;color:#c0392b;font-weight:700;text-align:center;margin:-4px 0 9px;line-height:1.3}
+</style></head><body>
+
+<div class="hd">
+  <div class="eyebrow">Jerusalem Evangelical Lutheran &nbsp;·&nbsp; Expansion Committee &nbsp;·&nbsp; Working tool, August 2026</div>
+  <h1>Closing the Gap</h1>
+  <div class="sub">The ring is the recurring operating surplus a lender requires before it will underwrite the project. Each coloured slice is one lever we control. The grey arc is what is still missing. Move any dial and everything recalculates.</div>
+</div>
+
+<div class="banner">
+  <div class="bt">Illustrative only &mdash; none of these figures has been verified</div>
+  <div class="bb">This is a thinking tool for the Expansion Committee, not a cost estimate, a financing proposal, or a recommendation. <b>No outside partner has reviewed or confirmed any number on this page.</b></div>
+  <ul>
+    <li><b>The 100% figure ($3,847,900)</b> is built from the initial conceptual project estimate, which is now <b>roughly two years old</b> and carries no allowance for cost escalation. The real figure today is very likely higher.</li>
+    <li><b>The 60% and 80% figures are projections only</b> &mdash; scaled from that same estimate. Nobody has priced a phased build. A smaller phase is unlikely to be proportionally cheaper, because sitework and the fire&#8209;sprinkler package do not scale down.</li>
+    <li><b>Rate, term, structure and covenant are illustrative.</b> No financing decision has been made and no lender has committed to anything.</li>
+    <li><b>Several lever inputs are placeholders</b> &mdash; the member&#8209;discount cost, the PreK revenue at risk, and the FY 2026&ndash;27 starting position, which is itself a range because enrollment and hot&#8209;lunch staffing are unresolved.</li>
+  </ul>
+  <div class="bb" style="margin-top:6px">Treat every output as <b>directional</b>: useful for seeing which levers matter and how they trade against each other, not for deciding what to build or what to borrow.</div>
+</div>
+
+<div class="main">
+  <div class="card viz">
+    <div class="tabs" id="tabs">
+      <div class="tab" data-lv="0"><div class="t">60%</div><div class="s">classrooms first</div></div>
+      <div class="tab" data-lv="1"><div class="t">80%</div><div class="s">+ entryway</div></div>
+      <div class="tab on" data-lv="2"><div class="t">100%</div><div class="s">full project</div></div>
+    </div>
+    <div class="tagline">All three costs are unverified &mdash; 100% is a two&#8209;year&#8209;old estimate; 60% and 80% are projections</div>
+    <div class="donutwrap">
+      <svg width="330" height="330" viewBox="0 0 330 330" id="donut">
+        <circle cx="165" cy="165" r="120" fill="none" stroke="#f2eef7" stroke-width="42"/>
+        <g id="arcs" transform="rotate(-90 165 165)"></g>
+      </svg>
+      <div class="ctr">
+        <div class="lbl" id="vlabel">Still missing</div>
+        <div class="big" id="vbig">—</div>
+        <div class="of" id="vof"></div>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="card ctrl">
+    <div class="two">
+      <div>
+        <div class="grp">
+          <div class="gh">The target — what the loan requires</div>
+          <div class="row"><label>Project cost</label><input type="number" id="cost" step="10000"><span class="out" id="o_cost"></span></div>
+          <div class="row"><label>Campaign — cash</label><input type="range" id="cash" min="0" max="1200000" step="10000"><span class="out" id="o_cash"></span></div>
+          <div class="row"><label>Campaign — in-kind</label><input type="range" id="kind" min="0" max="500000" step="10000"><span class="out" id="o_kind"></span></div>
+          <div class="row"><label>Interest rate</label><input type="range" id="rate" min="4" max="10" step="0.25"><span class="out" id="o_rate"></span></div>
+          <div class="row"><label>Term (years)</label><input type="range" id="term" min="15" max="40" step="5"><span class="out" id="o_term"></span></div>
+          <div class="row"><label>Coverage covenant</label><input type="range" id="dscr" min="1" max="1.5" step="0.05"><span class="out" id="o_dscr"></span></div>
+          <div class="note">Loan required <b id="o_loan"></b> &nbsp;·&nbsp; annual debt service <b id="o_ds"></b> &nbsp;·&nbsp; <b>required surplus <span id="o_req"></span></b>. The rate is not the debt constant — repaying principal makes the constant higher.</div>
+        </div>
+      </div>
+      <div>
+        <div class="grp">
+          <div class="gh">Where we start</div>
+          <div class="row"><label>FY 2026&ndash;27 combined position</label><input type="range" id="start" min="-20000" max="60000" step="500"><span class="out" id="o_start"></span></div>
+          <div class="row" style="margin-top:-2px">
+            <label style="flex:none;font-size:11.5px;color:#8d84a0">Quick set</label>
+            <div class="seg"><div class="sg" data-start="38300">As budgeted $38,300</div><div class="sg" data-start="15800">Downside $15,800</div></div>
+          </div>
+          <div class="note">The band reflects tuition possibly landing under budget and hot lunch being unstaffed. <span class="flag">Both unconfirmed as of 10 Aug 2026.</span></div>
+        </div>
+        <div class="grp">
+          <div class="gh">Gate 1 — church</div>
+          <div class="row"><label>Weekly offerings</label><input type="range" id="give" min="360000" max="460000" step="5000"><span class="out" id="o_give"></span></div>
+          <div class="row"><label>Recurring cost discipline</label><input type="range" id="cut" min="0" max="80000" step="2500"><span class="out" id="o_cut"></span></div>
+          <div class="note">Offerings are shown net of the 10% mission offering, so the church lever is 90% efficient. Base is the adopted budget of $360,000.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="gh">Gate 2 — school</div>
+      <div class="two">
+        <div>
+          <div class="row"><label>Tuition rate increase, per year</label><input type="range" id="tui" min="0" max="12" step="0.5" style="width:150px"><span class="out" id="o_tui"></span></div>
+          <div class="row"><label style="font-size:11.5px;color:#8d84a0">Net tuition base (current enrollment)</label><input type="number" id="tbase" step="5000"></div>
+          <div class="note">The school is full, so this is a <b>price</b> lever only — no volume growth is assumed. Cumulative effect compounds over the years to application.</div>
+        </div>
+        <div>
+          <div class="row"><label>Member discount level</label>
+            <div class="seg"><div class="sg on" data-md="50">50% (today)</div><div class="sg" data-md="25">25%</div><div class="sg" data-md="0">none</div></div>
+          </div>
+          <div class="row"><label style="font-size:11.5px;color:#8d84a0">Cost of the discount today</label><input type="number" id="mdcost" step="1000"><span class="out" id="o_md"></span></div>
+          <div class="row"><label class="chk"><input type="checkbox" id="brOn"> Bridge classroom</label><input type="number" id="brVal" step="1000" style="width:90px"><span class="out" id="o_br"></span></div>
+          <div class="note"><span class="flag">Set the discount cost — placeholder only.</span> With a full school the bridge is the <i>only</i> way to add students before we build; it also assumes we secure, permit, staff and fill it.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn" id="prek"></div>
+  </div>
+</div>
+
+<div class="gridwrap card">
+  <h2>The verdict grid</h2>
+  <div class="h2sub">Does the surplus clear the requirement, at each project level, in each application year? Tuition compounds from FY 2026&ndash;27 at the rate set above; every other lever is held at its current setting.</div>
+  <table class="vg">
+    <thead><tr><th class="l">Project level</th><th class="l">Cost</th><th class="l">Required surplus</th><th>Apply 2029</th><th>Apply 2030</th><th>Apply 2031</th></tr></thead>
+    <tbody id="gridbody"></tbody>
+  </table>
+</div>
+
+<div class="foot" id="foot"></div>
+
+<script>
+var LV=[{n:"60% — classrooms first",cost:2350000},{n:"80% — + entryway",cost:3100000},{n:"100% — full project",cost:3847900}];
+var S={lv:2,cost:3847900,cash:640000,kind:160000,rate:7,term:30,dscr:1.2,
+       start:38300,give:360000,cut:25000,tui:6.5,tbase:469540,md:50,mdcost:40000,brOn:false,brVal:37600};
+var GIVE_BASE=360000, CMO=0.10, PREK_LOSS=0;
+var $=function(i){return document.getElementById(i)};
+function money(v){var s=v<0?"-":"";v=Math.abs(Math.round(v));return s+"$"+v.toLocaleString()}
+
+function constant(rate,term){var r=rate/100/12,n=term*12;if(r===0)return 12/n;return (r/(1-Math.pow(1+r,-n)))*12}
+function target(cost){var loan=Math.max(0,cost-S.cash-S.kind);var k=constant(S.rate,S.term);
+  return {loan:loan,k:k,ds:loan*k,req:loan*k*S.dscr}}
+function cumul(years){return Math.pow(1+S.tui/100,years)-1}
+
+function levers(years){
+  var a=[];
+  a.push({k:"start",n:"Where we start today",g:"",v:S.start,c:"#8d84a0"});
+  a.push({k:"give",n:"Church offerings, net of mission offering",g:"GATE 1",v:(S.give-GIVE_BASE)*(1-CMO),c:"#592D81"});
+  a.push({k:"cut", n:"Recurring cost discipline",g:"GATE 1",v:S.cut,c:"#7a52a3"});
+  a.push({k:"tui", n:"Tuition rates, cumulative",g:"GATE 2",v:S.tbase*cumul(years),c:"#3f9a68"});
+  a.push({k:"md",  n:"Member discount reduced",g:"GATE 2",v:S.mdcost*(50-S.md)/50,c:"#6cb98a"});
+  if(S.brOn) a.push({k:"br",n:"Bridge classroom",g:"GATE 2",v:S.brVal,c:"#c8a63f"});
+  return a;
+}
+
+function draw(){
+  LV[S.lv].cost=S.cost;
+  var t=target(S.cost), yrs=3;
+  var L=levers(yrs), tot=L.reduce(function(s,x){return s+x.v},0);
+  var gap=t.req-tot;
+
+  // donut
+  var R=120,C=2*Math.PI*R,g=$("arcs");g.innerHTML="";
+  var acc=0, denom=Math.max(t.req,tot);
+  L.forEach(function(x){
+    if(x.v<=0)return;
+    var frac=x.v/denom, len=frac*C;
+    var el=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    el.setAttribute("cx",165);el.setAttribute("cy",165);el.setAttribute("r",R);
+    el.setAttribute("fill","none");el.setAttribute("stroke",x.c);el.setAttribute("stroke-width",42);
+    el.setAttribute("stroke-dasharray",len+" "+(C-len));
+    el.setAttribute("stroke-dashoffset",-acc*C);
+    g.appendChild(el);acc+=frac;
+  });
+  if(gap>0){
+    var frac=gap/denom,len=frac*C;
+    var el=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    el.setAttribute("cx",165);el.setAttribute("cy",165);el.setAttribute("r",R);
+    el.setAttribute("fill","none");el.setAttribute("stroke","#e6e0ee");el.setAttribute("stroke-width",42);
+    el.setAttribute("stroke-dasharray",len+" "+(C-len));
+    el.setAttribute("stroke-dashoffset",-acc*C);
+    g.appendChild(el);
+  }
+  $("vlabel").textContent = gap>0?"Still missing":"Clears by";
+  $("vbig").textContent = money(Math.abs(gap));
+  $("vbig").className = "big "+(gap>0?"no":"ok");
+  $("vof").innerHTML = gap>0
+    ? "of the <b>"+money(t.req)+"</b> required<br><span style='font-size:11px'>"+Math.round(tot/t.req*100)+"% of the way there</span>"
+    : "beyond the <b>"+money(t.req)+"</b> required<br><span style='font-size:11px'>"+Math.round(tot/t.req*100)+"% of the requirement</span>";
+
+  // legend
+  var h="";
+  L.forEach(function(x){ if(x.v===0&&x.k!=="start")return;
+    h+='<div class="lg"><div class="sw" style="background:'+x.c+'"></div><div class="nm">'+x.n+(x.g?'<span class="gt">'+x.g+'</span>':'')+'</div><div class="vl">'+money(x.v)+'</div></div>'});
+  if(gap>0) h+='<div class="lg"><div class="sw" style="background:#e6e0ee"></div><div class="nm">Still missing</div><div class="vl no">'+money(gap)+'</div></div>';
+  h+='<div class="lg tot"><div class="sw" style="background:transparent"></div><div class="nm">Required surplus</div><div class="vl">'+money(t.req)+'</div></div>';
+  $("legend").innerHTML=h;
+
+  // readouts
+  $("o_cost").textContent=money(S.cost);$("o_cash").textContent=money(S.cash);$("o_kind").textContent=money(S.kind);
+  $("o_rate").textContent=S.rate.toFixed(2)+"%";$("o_term").textContent=S.term+" yr";$("o_dscr").textContent=S.dscr.toFixed(2)+"×";
+  $("o_loan").textContent=money(t.loan);$("o_ds").textContent=money(t.ds);$("o_req").textContent=money(t.req);
+  $("o_start").textContent=money(S.start);$("o_give").textContent=money(S.give);$("o_cut").textContent=money(S.cut);
+  $("o_tui").textContent=S.tui.toFixed(1)+"%/yr";
+  $("o_md").textContent=money(S.mdcost*(50-S.md)/50);
+  $("o_br").textContent=S.brOn?money(S.brVal):"off";
+
+  // prek note
+  $("prek").innerHTML = S.lv===2
+    ? "<b>The full project takes a PreK classroom out of service during construction.</b> That lost tuition is a construction-period cost — it does not reduce the surplus we qualify on, because qualification happens before we break ground. It is a call on the operating reserve (Gate 4), and it is the clearest financial argument for phasing. <span class='flag'>Annual PreK revenue at risk still needs a figure.</span>"
+    : "<b>A phased build keeps every classroom in service.</b> No PreK revenue is lost during construction — an advantage the full project does not have, and one worth stating plainly alongside the smaller loan.";
+
+  // grid
+  var gb="";
+  LV.forEach(function(l,i){
+    var tt=target(l.cost);
+    gb+='<tr><td class="l">'+l.n+'</td><td class="l">'+money(l.cost)+'</td><td class="l">'+money(tt.req)+'</td>';
+    [3,4,5].forEach(function(y){
+      var tv=levers(y).reduce(function(s,x){return s+x.v},0), d=tv-tt.req;
+      gb+='<td><div class="cell '+(d>=0?"g":"r")+'">'+(d>=0?"clears":"short")+'<span class="u">'+money(Math.abs(d))+'</span></div></td>';
+    });
+    gb+='</tr>';
+  });
+  $("gridbody").innerHTML=gb;
+
+  var cum3=cumul(3)*100;
+  $("foot").innerHTML="<b>Illustrative only — no figure on this page has been verified by an outside partner.</b> Working draft prepared by Clint Sievers, Treasurer, for the Expansion Committee and the Principal &nbsp;·&nbsp; Starting position from the FY 2026–27 adopted budget (Governing), church and school combined with the Congregational Grant and shared campus costs eliminated. "+
+   "Required surplus = (project cost − campaign) × debt constant × coverage covenant. At "+S.rate.toFixed(2)+"% over "+S.term+" years the constant is "+(constant(S.rate,S.term)*100).toFixed(2)+"%, not the interest rate. "+
+   "Apply-2029 assumes 3 years of tuition increases from FY 2026–27 ("+cum3.toFixed(1)+"% cumulative at the rate set); 2030 assumes 4; 2031 assumes 5. "+
+   "<b>No financing decision has been made</b> — rate, term and structure are illustrative. Project costs are scaled from the conceptual budget of 4 November 2024 and carry no escalation allowance; a phased build is unlikely to be proportionally cheaper because sitework and the fire-sprinkler package are lumpy. "+
+   "The member-discount cost, the PreK revenue at risk and the starting position are placeholders or ranges. <b>Nothing here should be used to decide scope, timing or borrowing.</b>";
+}
+
+function bindR(id,key,f){var e=$(id);e.value=S[key];e.addEventListener("input",function(){S[key]=parseFloat(e.value);draw()})}
+bindR("cash","cash");bindR("kind","kind");bindR("rate","rate");bindR("term","term");bindR("dscr","dscr");
+bindR("start","start");bindR("give","give");bindR("cut","cut");bindR("tui","tui");
+["cost","tbase","mdcost","brVal"].forEach(function(id){var e=$(id);e.value=S[id];
+  e.addEventListener("input",function(){var v=parseFloat(e.value);if(!isNaN(v)){S[id]=v;draw()}})});
+$("brOn").addEventListener("change",function(){S.brOn=this.checked;draw()});
+document.querySelectorAll("[data-start]").forEach(function(b){b.addEventListener("click",function(){
+  S.start=parseFloat(b.dataset.start);$("start").value=S.start;draw()})});
+document.querySelectorAll("[data-md]").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("[data-md]").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");S.md=parseFloat(b.dataset.md);draw()})});
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+  t.classList.add("on");S.lv=parseInt(t.dataset.lv);S.cost=LV[S.lv].cost;$("cost").value=S.cost;draw()})});
+draw();
+</script>
+</body></html>
