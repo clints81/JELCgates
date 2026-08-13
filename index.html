@@ -127,12 +127,12 @@ table.vg td.l{text-align:left;font-weight:700}
       <div>
         <div class="grp">
           <div class="gh">Where we start</div>
-          <div class="row"><label>FY 2026&ndash;27 combined position</label><input type="range" id="start" min="-20000" max="60000" step="500"><span class="out" id="o_start"></span></div>
+          <div class="row"><label>FY 2026&ndash;27 combined position</label><input type="range" id="start" min="-20000" max="60000" step="1"><span class="out" id="o_start"></span></div>
           <div class="row" style="margin-top:-2px">
             <label style="flex:none;font-size:11.5px;color:#8d84a0">Quick set</label>
-            <div class="seg"><div class="sg" data-start="38300">As budgeted $38,300</div><div class="sg" data-start="15800">Downside $15,800</div></div>
+            <div class="seg"><div class="sg" data-start="38309" data-tbase="582550">As budgeted $38,309</div><div class="sg on" data-start="15759" data-tbase="560000">Downside $15,759</div></div>
           </div>
-          <div class="note">The band reflects tuition possibly landing under budget and hot lunch being unstaffed. <span class="flag">Both unconfirmed as of 10 Aug 2026.</span></div>
+          <div class="note">These two settings move the <b>net tuition base</b> with them, because they are the same assumption seen twice: the budget's $582,550 of net tuition produces the $38,309 position, and a $560,000 outturn produces $15,759. The $22,550 between them is entirely tuition — hot lunch is still carried at no impact pending the budgeted lunch net. <span class="flag">Enrollment does not lock until September 2026; the downside is shown by default.</span></div>
         </div>
         <div class="grp">
           <div class="gh">Gate 1 — church</div>
@@ -148,16 +148,16 @@ table.vg td.l{text-align:left;font-weight:700}
       <div class="two">
         <div>
           <div class="row"><label>Tuition rate increase, per year</label><input type="range" id="tui" min="0" max="12" step="0.5" style="width:150px"><span class="out" id="o_tui"></span></div>
-          <div class="row"><label style="font-size:11.5px;color:#8d84a0">Net tuition base (current enrollment)</label><input type="number" id="tbase" step="5000"></div>
-          <div class="note">The school is full, so this is a <b>price</b> lever only — no volume growth is assumed. Cumulative effect compounds over the years to application.</div>
+          <div class="row"><label style="font-size:11.5px;color:#8d84a0">FY 2026&ndash;27 net tuition base</label><input type="number" id="tbase" step="5000"></div>
+          <div class="note">The school is full, so this is a <b>price</b> lever only — no volume growth is assumed. Increases compound <b>from</b> FY 2026&ndash;27, meaning the first one lands in FY 2027&ndash;28; the increase already adopted for FY 2026&ndash;27 sits in the starting position and is not counted again here.</div>
         </div>
         <div>
           <div class="row"><label>Member discount level</label>
-            <div class="seg"><div class="sg on" data-md="50">50% (today)</div><div class="sg" data-md="25">25%</div><div class="sg" data-md="0">none</div></div>
+            <div class="seg"><div class="sg" data-md="75">75% (FY 26&ndash;27)</div><div class="sg on" data-md="50">50% &mdash; adopted</div><div class="sg" data-md="25">25%</div><div class="sg" data-md="0">none</div></div>
           </div>
-          <div class="row"><label style="font-size:11.5px;color:#8d84a0">Cost of the discount today</label><input type="number" id="mdcost" step="1000"><span class="out" id="o_md"></span></div>
+          <div class="row"><label style="font-size:11.5px;color:#8d84a0">Member tuition forgone at 75%</label><input type="number" id="mdcost" step="1000"><span class="out" id="o_md"></span></div>
           <div class="row"><label class="chk"><input type="checkbox" id="brOn"> Bridge classroom</label><input type="number" id="brVal" step="1000" style="width:90px"><span class="out" id="o_br"></span></div>
-          <div class="note"><span class="flag">Set the discount cost — placeholder only.</span> With a full school the bridge is the <i>only</i> way to add students before we build; it also assumes we secure, permit, staff and fill it.</div>
+          <div class="note">FY 2026&ndash;27 forgives <b>75%</b> of member tuition, and the net tuition base above is stated after that. The step to 50% is already decided for FY 2027&ndash;28, so it is the one lever here that needs no vote, no permit and no capital. <span class="flag">$88,710 is grossed up from a ~$29,570 estimate of the 75%&rarr;50% step — replace it with the actual figure off the school's books.</span> The bridge classroom assumes we secure, permit, staff and fill it.</div>
         </div>
       </div>
     </div>
@@ -168,7 +168,7 @@ table.vg td.l{text-align:left;font-weight:700}
 
 <div class="gridwrap card">
   <h2>The verdict grid</h2>
-  <div class="h2sub">Does the surplus clear the requirement, at each project level, in each application year? Tuition compounds from FY 2026&ndash;27 at the rate set above; every other lever is held at its current setting.</div>
+  <div class="h2sub">Does the surplus clear the requirement, at each project level, in each application year? Tuition compounds <b>on top of</b> FY 2026&ndash;27 at the rate set above — three further increases to apply in 2029, four for 2030, five for 2031. Every other lever is held at its current setting.</div>
   <table class="vg">
     <thead><tr><th class="l">Project level</th><th class="l">Cost</th><th class="l">Required surplus</th><th>Apply 2029</th><th>Apply 2030</th><th>Apply 2031</th></tr></thead>
     <tbody id="gridbody"></tbody>
@@ -180,7 +180,8 @@ table.vg td.l{text-align:left;font-weight:700}
 <script>
 var LV=[{n:"60% — classrooms first",cost:2350000},{n:"80% — + entryway",cost:3100000},{n:"100% — full project",cost:3847900}];
 var S={lv:2,cost:3847900,cash:640000,kind:160000,rate:7,term:30,dscr:1.2,
-       start:38300,give:360000,cut:25000,tui:6.5,tbase:469540,md:50,mdcost:40000,brOn:false,brVal:37600};
+       start:15759,give:360000,cut:25000,tui:6.5,tbase:560000,md:50,mdcost:88710,brOn:false,brVal:37600};
+var MD_BASE=75;
 var GIVE_BASE=360000, CMO=0.10, PREK_LOSS=0;
 var $=function(i){return document.getElementById(i)};
 function money(v){var s=v<0?"-":"";v=Math.abs(Math.round(v));return s+"$"+v.toLocaleString()}
@@ -196,7 +197,7 @@ function levers(years){
   a.push({k:"give",n:"Church offerings, net of mission offering",g:"GATE 1",v:(S.give-GIVE_BASE)*(1-CMO),c:"#592D81"});
   a.push({k:"cut", n:"Recurring cost discipline",g:"GATE 1",v:S.cut,c:"#7a52a3"});
   a.push({k:"tui", n:"Tuition rates, cumulative",g:"GATE 2",v:S.tbase*cumul(years),c:"#3f9a68"});
-  a.push({k:"md",  n:"Member discount reduced",g:"GATE 2",v:S.mdcost*(50-S.md)/50,c:"#6cb98a"});
+  a.push({k:"md",  n:"Member discount reduced",g:"GATE 2",v:S.mdcost*(MD_BASE-S.md)/MD_BASE*(1+cumul(years)),c:"#6cb98a"});
   if(S.brOn) a.push({k:"br",n:"Bridge classroom",g:"GATE 2",v:S.brVal,c:"#c8a63f"});
   return a;
 }
@@ -250,7 +251,7 @@ function draw(){
   $("o_loan").textContent=money(t.loan);$("o_ds").textContent=money(t.ds);$("o_req").textContent=money(t.req);
   $("o_start").textContent=money(S.start);$("o_give").textContent=money(S.give);$("o_cut").textContent=money(S.cut);
   $("o_tui").textContent=S.tui.toFixed(1)+"%/yr";
-  $("o_md").textContent=money(S.mdcost*(50-S.md)/50);
+  $("o_md").textContent=money(S.mdcost*(MD_BASE-S.md)/MD_BASE*(1+cumul(yrs)));
   $("o_br").textContent=S.brOn?money(S.brVal):"off";
 
   // prek note
@@ -274,9 +275,11 @@ function draw(){
   var cum3=cumul(3)*100;
   $("foot").innerHTML="<b>Illustrative only — no figure on this page has been verified by an outside partner.</b> Working draft prepared by Clint Sievers, Treasurer, for the Expansion Committee and the Principal &nbsp;·&nbsp; Starting position from the FY 2026–27 adopted budget (Governing), church and school combined with the Congregational Grant and shared campus costs eliminated. "+
    "Required surplus = (project cost − campaign) × debt constant × coverage covenant. At "+S.rate.toFixed(2)+"% over "+S.term+" years the constant is "+(constant(S.rate,S.term)*100).toFixed(2)+"%, not the interest rate. "+
-   "Apply-2029 assumes 3 years of tuition increases from FY 2026–27 ("+cum3.toFixed(1)+"% cumulative at the rate set); 2030 assumes 4; 2031 assumes 5. "+
+   "Apply-2029 assumes 3 tuition increases <i>after</i> the one adopted for FY 2026–27, so FY 2027–28 through FY 2029–30 ("+cum3.toFixed(1)+"% cumulative at the rate set); 2030 assumes 4; 2031 assumes 5. The FY 2026–27 increase is inside the starting position and is deliberately not counted a second time. The member-discount step compounds with tuition, because the amount forgone rises as rates rise. "+
    "<b>No financing decision has been made</b> — rate, term and structure are illustrative. Project costs are scaled from the conceptual budget of 4 November 2024 and carry no escalation allowance; a phased build is unlikely to be proportionally cheaper because sitework and the fire-sprinkler package are lumpy. "+
-   "The member-discount cost, the PreK revenue at risk and the starting position are placeholders or ranges. <b>Nothing here should be used to decide scope, timing or borrowing.</b>";
+   "The member-discount cost, the PreK revenue at risk and the starting position are placeholders or ranges. "+
+   "This tool credits <b>no</b> revenue from the seats the new building would add — you cannot qualify on students the building has not yet let you enroll, so the workbook's fill-the-school lever is excluded here by design. That is why the picture is tighter than the coverage model's lever page. "+
+   "<b>Nothing here should be used to decide scope, timing or borrowing.</b>";
 }
 
 function bindR(id,key,f){var e=$(id);e.value=S[key];e.addEventListener("input",function(){S[key]=parseFloat(e.value);draw()})}
@@ -286,7 +289,11 @@ bindR("start","start");bindR("give","give");bindR("cut","cut");bindR("tui","tui"
   e.addEventListener("input",function(){var v=parseFloat(e.value);if(!isNaN(v)){S[id]=v;draw()}})});
 $("brOn").addEventListener("change",function(){S.brOn=this.checked;draw()});
 document.querySelectorAll("[data-start]").forEach(function(b){b.addEventListener("click",function(){
-  S.start=parseFloat(b.dataset.start);$("start").value=S.start;draw()})});
+  document.querySelectorAll("[data-start]").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");
+  S.start=parseFloat(b.dataset.start);$("start").value=S.start;
+  S.tbase=parseFloat(b.dataset.tbase);$("tbase").value=S.tbase;
+  draw()})});
 document.querySelectorAll("[data-md]").forEach(function(b){b.addEventListener("click",function(){
   document.querySelectorAll("[data-md]").forEach(function(x){x.classList.remove("on")});
   b.classList.add("on");S.md=parseFloat(b.dataset.md);draw()})});
